@@ -1,0 +1,124 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px); // 💎 efecto vidrio
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  opacity: 0;
+  animation: fadeIn 0.3s ease forwards;
+
+  .formulario {
+    background-color: v.$blanco;
+    padding: 3rem 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    width: min(90%, 60rem);
+    transform: translateY(-40px) scale(0.95);
+    opacity: 0;
+
+    transition: 
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.4s ease;
+
+    &.animar {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    legend {
+      font-size: 2rem;
+      color: v.$indigo;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .campo {
+      margin-bottom: 1.5rem;
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: v.$grisOscuro;
+      }
+
+      input {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid lighten(v.$gris, 20%);
+        border-radius: 0.5rem;
+        font-size: 1.6rem;
+        transition: border-color 0.3s;
+
+        &:focus {
+          border-color: v.$indigo;
+          outline: none;
+          box-shadow: 0 0 0 2px rgba(v.$indigo, 0.2);
+        }
+      }
+    }
+
+    .opciones {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+
+      .submit-nueva-tarea,
+      .cerrar-modal {
+        flex: 1;
+        padding: 1rem 0;
+        border-radius: 0.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s;
+
+        &:hover {
+          transform: translateY(-2px);
+        }
+      }
+
+      .submit-nueva-tarea {
+        background-color: v.$indigo;
+        color: v.$blanco;
+
+        &:hover {
+          background-color: darken(v.$indigo, 10%);
+        }
+      }
+
+      .cerrar-modal {
+        background-color: lighten(v.$naranja, 3%);
+        color: v.$blanco;
+
+        &:hover {
+          background-color: darken(v.$naranja, 10%);
+        }
+      }
+    }
+  }
+}
+
+// ✨ Animaciones globales
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+.formulario.cerrar {
+  transform: translateY(-40px) scale(0.95);
+  opacity: 0;
+  transition: all 0.3s ease;
+}

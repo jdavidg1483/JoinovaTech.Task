@@ -1,0 +1,52 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.dashboard {
+  background-color: v.$grisClaro;
+  min-height: 100vh; // 👈 Esto evita el salto en móviles
+
+  @include m.tablet {
+    display: flex;
+    height: 100vh; // 👈 Mantiene proporción en pantallas grandes
+  }
+
+  .principal {
+    flex: 1;
+    overflow-y: auto; // 👈 Si el contenido crece, permite scroll interno
+  }
+
+  .contenido {
+    padding: 2rem;
+
+    .nombre-pagina {
+      font-size: 2.8rem;
+      text-align: center;
+    }
+  }
+
+  .formulario {
+    input:not([type="submit"]) {
+      background-color: v.$blanco;
+      box-shadow: 1px 12px 9px -13px rgb(0, 0, 0, .4);
+    }
+    input[type="submit"] {
+     @include m.boton(v.$indigo, v.$blanco);
+    
+     font-weight: bold;
+     &:hover {
+       @include m.boton (v.$blanco,v.$indigo);
+       
+     font-weight: bold;
+     } 
+    }
+  }
+
+  .enlace {
+    color: v.$indigo;
+    &:hover {
+      color: darken(v.$indigo, 20%);
+    }
+  }
+}
+
+

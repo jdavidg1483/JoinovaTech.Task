@@ -1,0 +1,52 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.alerta {
+  position: relative;
+  padding: 1rem 1.5rem;
+  border-left: 6px solid transparent;
+  border-radius: .25rem;
+  width: 100%;
+  display: block;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  text-align: center;
+
+  // ❌ Botón de cierre
+  .close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    background: none;
+    border: none;
+    color: inherit;
+  }
+
+  &.error {
+    background-color: lighten(v.$rojo, 60%); // fondo claro
+    border-left-color: v.$rojo; // línea fuerte
+    color: v.$rojo; // texto rojo
+  }
+
+  &.exito {
+    background-color: lighten(v.$verde, 60%);
+    border-left-color: v.$verde;
+    color: v.$verde;
+  }
+
+  &.info {
+    background-color: lighten(v.$azul, 60%);
+    border-left-color: v.$azul;
+    color: v.$azul;
+  }
+
+  &.warning {
+    background-color: lighten(v.$amarillo, 60%);
+    border-left-color: v.$amarillo;
+    color: darken(v.$amarillo, 20%); // mejor contraste
+  }
+}

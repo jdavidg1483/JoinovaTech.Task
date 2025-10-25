@@ -1,0 +1,30 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .password-container input {
+    display: flex;
+    width: 100%;
+    padding-right: 2.5rem; /* espacio para el ojito */
+    
+  }
+
+  .toggle-btn {
+    position: absolute;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #555;
+    font-size: 1rem;
+    transition: color 0.3s;
+  }
+
+  .toggle-btn:hover {
+    color: #000;
+  }

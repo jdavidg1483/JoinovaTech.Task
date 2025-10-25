@@ -1,0 +1,22 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.crear {
+  margin-top: 5rem;
+  .join {
+   @include m.textoDegradado(v.$morado);
+  }
+
+  input[type="submit"] {
+    @include m.boton(v.$morado, v.$blanco);
+    &:hover{
+       @include m.boton(v.$blanco, v.$morado );
+    }
+  }
+
+  .acciones {
+    a {
+      color: v.$morado;
+    }
+  }
+}

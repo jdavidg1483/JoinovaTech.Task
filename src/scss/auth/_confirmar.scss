@@ -1,0 +1,23 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.confirmar {
+  margin-top: 5rem;
+  .join {
+   @include m.textoDegradado(v.$verde);
+  }
+
+  input[type="submit"] {
+    @include m.boton(v.$verde, v.$blanco);
+    &:hover{
+       @include m.boton(v.$blanco, v.$verde );
+    }
+  }
+
+  .acciones {
+    justify-content: center;
+    a {
+      color: v.$verde;
+    }
+  }
+}

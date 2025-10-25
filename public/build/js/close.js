@@ -1,0 +1,1 @@
+document.addEventListener("click",e=>{e.target.matches(".close")&&(e.target.closest(".alerta").style.display="none")});
